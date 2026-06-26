@@ -1,0 +1,146 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import { useTranslations } from "next-intl";
+import {
+  gsap,
+  prefersReducedMotion,
+  LOADER_DONE_EVENT,
+} from "@/lib/animations";
+
+export default function Hero() {
+  const t = useTranslations("hero");
+  const rootRef = useRef<HTMLElement>(null);
+  const arrowRef = useRef<HTMLSpanElement>(null);
+
+  const fullName = `${t("firstName")} ${t("lastName")}`;
+  // One half of the seamless loop: name repeated enough to fill any viewport.
+  const half = Array.from({ length: 4 }, (_, i) => i);
+
+  useEffect(() => {
+    if (prefersReducedMotion()) return;
+
+    const ctx = gsap.context(() => {
+      gsap.set("[data-hero-fade]", { opacity: 0, y: 24 });
+
+      const play = () => {
+        gsap.to("[data-hero-fade]", {
+          opacity: 1,
+          y: 0,
+          duration: 1,
+          ease: "power3.out",
+          stagger: 0.18,
+        });
+      };
+
+      if (document.body.classList.contains("is-loading")) {
+        window.addEventListener(LOADER_DONE_EVENT, play, { once: true });
+      } else {
+        play();
+      }
+
+      if (arrowRef.current) {
+        gsap.to(arrowRef.current, {
+          y: 8,
+          duration: 0.9,
+          repeat: -1,
+          yoyo: true,
+          ease: "sine.inOut",
+        });
+      }
+    }, rootRef);
+
+    return () => ctx.revert();
+  }, []);
+
+  return (
+    <section
+      ref={rootRef}
+      className="relative flex min-h-screen flex-col overflow-hidden bg-base"
+    >
+      {/* Layer 0: background portrait */}
+      <div aria-hidden="true" className="absolute inset-0">
+        <img
+          src="/images/mihailo-hero.webp"
+          alt=""
+          className="absolute -top-[7%] left-1/2 h-[170%] w-auto max-w-none -translate-x-1/2 select-none grayscale"
+          draggable={false}
+        />
+        {/* Darkening so the white type stays legible over any photo */}
+        <div className="absolute inset-0 bg-gradient-to-b from-base/75 via-base/35 to-base/85" />
+        <div className="absolute inset-0 bg-base/30" />
+      </div>
+
+      {/* Layer 1: noise + vignette */}
+      <div
+        aria-hidden="true"
+        className="bg-noise pointer-events-none absolute inset-0 opacity-[0.05]"
+      />
+      <div
+        aria-hidden="true"
+        className="vignette pointer-events-none absolute inset-0"
+      />
+
+      {/* Hidden but real heading for SEO / screen readers */}
+      <h1 className="sr-only">
+        {fullName} — {t("greeting")}
+      </h1>
+
+      {/* Layer 2: looping name across the middle */}
+      <div className="relative z-10 flex flex-1 items-center">
+        <div
+          data-hero-fade
+          aria-hidden="true"
+          className="w-full overflow-hidden"
+        >
+          <div className="hero-marquee font-sans font-bold uppercase leading-none tracking-tight text-fg [font-size:clamp(3.5rem,16vw,15rem)]">
+            {[0, 1].map((set) => (
+              <span key={set} className="flex shrink-0 items-center">
+                {half.map((i) => (
+                  <span key={i} className="flex items-center">
+                    <span>{fullName}</span>
+                    <span className="mx-[0.18em] text-accent">&middot;</span>
+                  </span>
+                ))}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Layer 3: bottom meta — location left, role right */}
+      <div className="relative z-10 flex items-end justify-between gap-6 px-6 pb-10 md:px-10">
+        <p
+          data-hero-fade
+          className="max-w-[10rem] text-[0.65rem] uppercase leading-relaxed tracking-widest2 text-muted sm:max-w-none"
+        >
+          {t("location")}
+        </p>
+
+        <div data-hero-fade className="text-right">
+          <p className="font-display text-xl leading-tight text-fg md:text-3xl">
+            {t("greeting")}
+          </p>
+          <p className="mt-1 text-xs uppercase tracking-widest2 text-accent">
+            MihailoDev
+          </p>
+        </div>
+      </div>
+
+      {/* Scroll indicator */}
+      <a
+        href="#about"
+        data-hero-fade
+        aria-label={t("scroll")}
+        className="absolute bottom-10 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-2 text-muted transition-colors duration-300 hover:text-accent md:flex"
+      >
+        <span className="text-[0.6rem] uppercase tracking-widest2">
+          {t("scroll")}
+        </span>
+        <span ref={arrowRef} className="text-accent" aria-hidden="true">
+          ↓
+        </span>
+      </a>
+    </section>
+  );
+}

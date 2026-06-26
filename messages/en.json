@@ -1,0 +1,138 @@
+{
+  "meta": {
+    "title": "MihailoDev — Mihailo Dragićević | Full Stack Web Developer",
+    "description": "I build websites that drive sales. Custom websites optimized for speed, visibility and conversion — Lighthouse 95+. Freelance full stack developer."
+  },
+  "nav": {
+    "about": "About",
+    "projects": "Projects",
+    "skills": "Skills",
+    "contact": "Contact",
+    "menuOpen": "Open menu",
+    "menuClose": "Close menu"
+  },
+  "hero": {
+    "greeting": "Full Stack Web Developer",
+    "firstName": "Mihailo",
+    "lastName": "Dragićević",
+    "tagline": "I don't build pretty websites. I build websites that make money — optimized for Google, lightning-fast, and built to turn visitors into clients.",
+    "location": "Serbia — available worldwide",
+    "cta": "View projects",
+    "scroll": "Scroll"
+  },
+  "about": {
+    "label": "About",
+    "title": "Results, not promises.",
+    "text": "I build custom websites that deliver results. Every site I ship scores 95+ on all Lighthouse metrics and is optimized for speed, visibility, and conversion. I'm currently a second-year student at the Faculty of Computing and Informatics, where I'm constantly expanding my knowledge. I work directly with clients — no middlemen, no compromises.",
+    "stats": {
+      "experience": "year of experience",
+      "projects": "projects delivered",
+      "lighthouse": "avg Lighthouse score"
+    }
+  },
+  "timeline": {
+    "label": "My journey",
+    "title": "The road so far",
+    "now": "Now",
+    "items": {
+      "firstSteps": {
+        "title": "First lines of code",
+        "description": "I started learning web development on my own — HTML, CSS, and JavaScript — and discovered a passion for building things that live on the internet."
+      },
+      "faculty": {
+        "title": "Started university",
+        "description": "I enrolled at the Faculty of Computing and Informatics, formalizing my knowledge through computer science, algorithms, and software development."
+      },
+      "firstClients": {
+        "title": "First client projects",
+        "description": "I shipped my first production websites — Apartman Dragićević and Svečana Sala Borović — optimized for speed and conversion."
+      },
+      "today": {
+        "title": "Today",
+        "description": "I'm a second-year student and I keep building fast, SEO-optimized websites that turn visitors into clients."
+      }
+    }
+  },
+  "projects": {
+    "label": "Projects",
+    "title": "Selected work",
+    "visit": "Visit site",
+    "items": {
+      "apartman": {
+        "name": "Apartman Dragićević",
+        "description": "Five-page accommodation website — optimized for Google search and direct bookings.",
+        "alt": "Apartman Dragićević — accommodation website"
+      },
+      "borovic": {
+        "name": "Svečana Sala Borović",
+        "description": "Event hall website — modern design built to increase inquiries and bookings.",
+        "alt": "Svečana Sala Borović — event hall website"
+      }
+    }
+  },
+  "testimonials": {
+    "label": "Client reviews",
+    "title": "What clients say",
+    "ratingLabel": "{count} out of 5 stars",
+    "items": {
+      "apartman": {
+        "quote": "Mihailo built a website for our apartment that looks professional and loads lightning-fast. Our direct bookings have noticeably increased, and communication throughout the whole process was quick and clear. Highly recommend!",
+        "author": "Nikola Dragićević",
+        "role": "Owner — Apartman Dragićević",
+        "initials": "ND"
+      },
+      "borovic": {
+        "quote": "Working with Mihailo was a real pleasure. He understood exactly what we needed and delivered a modern website that brings us new inquiries for hall bookings. Everything was done on schedule and without a single issue.",
+        "author": "Jelena Borović",
+        "role": "Owner — Svečana Sala Borović",
+        "initials": "JB"
+      }
+    }
+  },
+  "skills": {
+    "label": "Skills",
+    "title": "Technologies I work with",
+    "categories": {
+      "frontend": "Frontend",
+      "backend": "Backend",
+      "tooling": "Tooling & Deploy",
+      "performance": "Performance"
+    }
+  },
+  "contact": {
+    "label": "Contact",
+    "title": "Let's work together?",
+    "subtitle": "Available for new projects and collaborations. Get in touch.",
+    "availability": "Available for work",
+    "emailLabel": "Email",
+    "responseTime": "I usually reply within 24 hours.",
+    "directLabel": "Or reach me directly",
+    "whatsapp": "Message me on WhatsApp",
+    "form": {
+      "name": "Name",
+      "namePlaceholder": "Your name",
+      "email": "Email",
+      "emailPlaceholder": "you@email.com",
+      "message": "Message",
+      "messagePlaceholder": "Tell me about your project...",
+      "submit": "Send message",
+      "sending": "Sending...",
+      "successTitle": "Message sent!",
+      "sendAnother": "Send another message",
+      "success": "Thank you! Your message has been sent. I'll get back to you soon.",
+      "error": "Something went wrong. Please try again or email me directly.",
+      "errors": {
+        "nameRequired": "Please enter your name.",
+        "emailRequired": "Please enter your email address.",
+        "emailInvalid": "Please enter a valid email address.",
+        "messageRequired": "Please enter a message.",
+        "messageTooShort": "Message must be at least 10 characters."
+      }
+    }
+  },
+  "footer": {
+    "rights": "All rights reserved.",
+    "builtBy": "Designed & built by Mihailo Dragićević",
+    "backToTop": "Back to top"
+  }
+}

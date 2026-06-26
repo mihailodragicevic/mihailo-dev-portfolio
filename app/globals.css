@@ -1,0 +1,309 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  @apply bg-base text-fg font-sans antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+body.is-loading {
+  overflow: hidden;
+}
+
+::selection {
+  background: #4f8ef7;
+  color: #0a0a0a;
+}
+
+/* ── Custom cursor: hide the native one on precise pointers ─────────── */
+@media (pointer: fine) {
+  body.custom-cursor,
+  body.custom-cursor * {
+    cursor: none !important;
+  }
+}
+
+/* ── Custom scrollbar: thin, accent thumb, dark track ───────────────── */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+::-webkit-scrollbar-thumb {
+  background: #4f8ef7;
+  border-radius: 2px;
+}
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #4f8ef7 #0a0a0a;
+}
+
+/* ── Global micro-interaction: links lift on hover ──────────────────── */
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  a {
+    transition: transform 0.2s ease, color 0.3s ease;
+  }
+  a:hover {
+    transform: translateY(-2px);
+  }
+}
+
+/* ── Hero noise + vignette ───────────────────────────────────────────── */
+.bg-noise {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
+
+.vignette {
+  background: radial-gradient(
+    ellipse at center,
+    transparent 0%,
+    transparent 55%,
+    rgba(10, 10, 10, 0.55) 100%
+  );
+}
+
+/* ── Hero name marquee: infinite loop, left → right ─────────────────── */
+.hero-marquee {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  will-change: transform;
+  animation: hero-marquee 26s linear infinite;
+}
+
+@keyframes hero-marquee {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (pointer: fine) {
+  .hero-marquee:hover {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-marquee {
+    animation: none;
+    transform: translate3d(-25%, 0, 0);
+  }
+}
+
+/* ── Section helpers ─────────────────────────────────────────────────── */
+.clip-lines {
+  overflow: hidden;
+}
+
+.section-label {
+  @apply text-xs uppercase tracking-widest2 text-accent font-medium;
+}
+
+.section-number {
+  @apply pointer-events-none absolute select-none font-display leading-none text-fg;
+  font-size: clamp(100px, 14vw, 180px);
+  opacity: 0.04;
+}
+
+/* ── Navbar link underline: grows from left ─────────────────────────── */
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  height: 1px;
+  width: 100%;
+  background: #4f8ef7;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-link:hover::after,
+.nav-link.is-active::after {
+  transform: scaleX(1);
+}
+.nav-link.is-active {
+  color: #f5f5f5;
+}
+
+/* ── Form fields: focus underline grows from left ───────────────────── */
+.field-wrap {
+  position: relative;
+}
+.field-wrap::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 1px;
+  width: 100%;
+  background: #4f8ef7;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.field-wrap:focus-within::after {
+  transform: scaleX(1);
+}
+/* Error / valid recolour the focus underline */
+.field-wrap.field-error::after {
+  background: #f87171;
+  transform: scaleX(1);
+}
+.field-wrap.field-valid:not(:focus-within)::after {
+  background: #4f8ef7;
+  transform: scaleX(1);
+  opacity: 0.45;
+}
+
+/* ── Contact: accent spotlight behind the section ───────────────────── */
+.contact-glow {
+  position: absolute;
+  top: 50%;
+  right: -8%;
+  width: min(640px, 65%);
+  height: 640px;
+  transform: translateY(-50%);
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(79, 142, 247, 0.14) 0%,
+    rgba(79, 142, 247, 0.05) 38%,
+    transparent 72%
+  );
+  filter: blur(48px);
+}
+
+/* ── Contact: availability status dot with a soft pulse ─────────────── */
+.status-dot {
+  position: relative;
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: #4ade80;
+  box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.5);
+  animation: status-pulse 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+@keyframes status-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.5);
+  }
+  70% {
+    box-shadow: 0 0 0 7px rgba(74, 222, 128, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(74, 222, 128, 0);
+  }
+}
+
+/* ── Contact: direct-channel rows hover ─────────────────────────────── */
+.contact-row {
+  transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+.contact-row:hover {
+  border-color: rgba(245, 245, 245, 0.18);
+  background-color: rgba(255, 255, 255, 0.03);
+}
+.contact-row-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* ── Testimonials: card hover lift ──────────────────────────────────── */
+.testi-card {
+  transition: border-color 0.35s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .testi-card:hover {
+    border-color: rgba(245, 245, 245, 0.16);
+    transform: translateY(-4px);
+  }
+}
+
+/* ── Timeline: active node pulse ────────────────────────────────────── */
+.timeline-dot-active {
+  box-shadow: 0 0 0 0 rgba(79, 142, 247, 0.5);
+  animation: timeline-pulse 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+@keyframes timeline-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(79, 142, 247, 0.5);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(79, 142, 247, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(79, 142, 247, 0);
+  }
+}
+
+/* ── Contact: success panel entrance ────────────────────────────────── */
+.success-panel {
+  animation: success-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes success-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Submit button: accent fill slides in from the left ─────────────── */
+.btn-fill {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.btn-fill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #4f8ef7;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn-fill:hover::before,
+.btn-fill:focus-visible::before {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
