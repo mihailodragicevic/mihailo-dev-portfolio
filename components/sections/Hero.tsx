@@ -20,10 +20,17 @@ export default function Hero() {
   useEffect(() => {
     if (prefersReducedMotion()) return;
 
+    let played = false;
+    let fallbackId = 0;
+    let onLoaderDone: (() => void) | null = null;
+
     const ctx = gsap.context(() => {
       gsap.set("[data-hero-fade]", { opacity: 0, y: 24 });
 
       const play = () => {
+        if (played) return;
+        played = true;
+        window.clearTimeout(fallbackId);
         gsap.to("[data-hero-fade]", {
           opacity: 1,
           y: 0,
@@ -32,12 +39,20 @@ export default function Hero() {
           stagger: 0.18,
         });
       };
+      onLoaderDone = play;
 
-      if (document.body.classList.contains("is-loading")) {
-        window.addEventListener(LOADER_DONE_EVENT, play, { once: true });
-      } else {
-        play();
-      }
+      // Always register the listener first so the loader signal can't be
+      // missed, regardless of hydration / effect ordering on mobile.
+      window.addEventListener(LOADER_DONE_EVENT, play, { once: true });
+
+      // Loader already finished (client nav, prerender or bfcache restore)?
+      // Reveal right away.
+      if (!document.body.classList.contains("is-loading")) play();
+
+      // Safety net: never let the hero stay hidden if the loader signal is
+      // dropped for any reason — this is what made mobile first-loads show
+      // only the background until a manual refresh.
+      fallbackId = window.setTimeout(play, 3500);
 
       if (arrowRef.current) {
         gsap.to(arrowRef.current, {
@@ -50,7 +65,13 @@ export default function Hero() {
       }
     }, rootRef);
 
-    return () => ctx.revert();
+    return () => {
+      if (onLoaderDone) {
+        window.removeEventListener(LOADER_DONE_EVENT, onLoaderDone);
+      }
+      window.clearTimeout(fallbackId);
+      ctx.revert();
+    };
   }, []);
 
   return (
