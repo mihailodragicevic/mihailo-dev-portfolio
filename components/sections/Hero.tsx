@@ -25,15 +25,18 @@ export default function Hero() {
     let onLoaderDone: (() => void) | null = null;
 
     const ctx = gsap.context(() => {
-      gsap.set("[data-hero-fade]", { opacity: 0, y: 24 });
-
+      // NOTE: we intentionally do NOT pre-hide the content with gsap.set().
+      // The entrance uses gsap.from(), which only hides the elements for the
+      // duration of the tween. If play() never runs (a dropped loader signal,
+      // a hydration race on mobile, etc.) the hero stays fully visible instead
+      // of being stuck invisible until a manual refresh.
       const play = () => {
         if (played) return;
         played = true;
         window.clearTimeout(fallbackId);
-        gsap.to("[data-hero-fade]", {
-          opacity: 1,
-          y: 0,
+        gsap.from("[data-hero-fade]", {
+          opacity: 0,
+          y: 24,
           duration: 1,
           ease: "power3.out",
           stagger: 0.18,
