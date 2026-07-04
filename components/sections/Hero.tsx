@@ -146,7 +146,7 @@ export default function Hero() {
             {t("greeting")}
           </p>
           <p className="mt-1 text-xs uppercase tracking-widest2 text-accent">
-            MihailoDev
+            {t("subtitle")}
           </p>
         </div>
       </div>

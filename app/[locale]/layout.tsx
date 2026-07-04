@@ -76,7 +76,7 @@ function personJsonLd(locale: string) {
     "@type": "Person",
     name: "Mihailo Dragićević",
     alternateName: "MihailoDev",
-    jobTitle: "Full Stack Web Developer",
+    jobTitle: "Front-end Web Developer",
     email: `mailto:${CONTACT_EMAIL}`,
     telephone: "+381654152680",
     url: SITE_URL,

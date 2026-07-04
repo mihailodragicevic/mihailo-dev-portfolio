@@ -56,14 +56,7 @@ export const SKILLS = [
   },
   {
     key: "backend",
-    items: [
-      "Node.js",
-      "Next.js API Routes",
-      "REST API",
-      "Prisma",
-      "PostgreSQL",
-      "Auth (JWT, NextAuth)",
-    ],
+    items: ["Prisma", "Resend"],
   },
   {
     key: "tooling",

@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "MihailoDev - Mihailo Dragićević | Full Stack Web Developer",
-    "description": "Pravim sajtove koji povećavaju prodaju. Prilagođeni web sajtovi optimizovani za brzinu, vidljivost i konverziju - Lighthouse 95+. Freelance full stack developer."
+    "title": "MihailoDev - Mihailo Dragićević | Front-end Web Developer",
+    "description": "Pravim sajtove koji povećavaju prodaju. Prilagođeni web sajtovi optimizovani za brzinu, vidljivost i konverziju - Lighthouse 95+. Freelance front-end developer specijalizovan za React i Next.js."
   },
   "nav": {
     "about": "O meni",
@@ -12,7 +12,8 @@
     "menuClose": "Zatvori meni"
   },
   "hero": {
-    "greeting": "Full Stack Web Developer",
+    "greeting": "Front-end Web Developer",
+    "subtitle": "Specijalizovan za React i Next.js",
     "firstName": "Mihailo",
     "lastName": "Dragićević",
     "tagline": "Ne pravim lepe sajtove. Pravim sajtove koji donose novac! optimizovani za Google, učitavaju se prebrzo i pretvaraju posetioce u klijente.",
@@ -23,7 +24,7 @@
   "about": {
     "label": "O meni",
     "title": "Rezultati, ne obećanja.",
-    "text": "Razvijam prilagođene web sajtove koji donose rezultate. Svaki sajt koji isporučujem prolazi Lighthouse testove sa skorom 95+ i optimizovan je za maksimalnu brzinu, vidljivost i konverziju. Trenutno sam student druge godine Fakulteta za računarstvo i informatiku, gde kontinuirano proširujem svoje znanje. Radim kao freelancer i sarađujem direktno sa klijentima - bez posrednika, bez kompromisa.",
+    "text": "Razvijam prilagođene web sajtove koji donose rezultate. Svaki sajt koji isporučujem prolazi Lighthouse testove sa skorom 95+ i optimizovan je za maksimalnu brzinu, vidljivost i konverziju. Primarno sam front-end developer, a delimično radim i osnovni backend kada projekat to zahteva. Trenutno sam student druge godine Fakulteta za računarstvo i informatiku, gde kontinuirano proširujem svoje znanje. Radim kao freelancer i sarađujem direktno sa klijentima - bez posrednika, bez kompromisa.",
     "stats": {
       "experience": "godina iskustva",
       "projects": "isporučena projekta",

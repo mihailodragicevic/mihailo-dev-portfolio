@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "MihailoDev — Mihailo Dragićević | Full Stack Web Developer",
-    "description": "I build websites that drive sales. Custom websites optimized for speed, visibility and conversion — Lighthouse 95+. Freelance full stack developer."
+    "title": "MihailoDev — Mihailo Dragićević | Front-end Web Developer",
+    "description": "I build websites that drive sales. Custom websites optimized for speed, visibility and conversion — Lighthouse 95+. Freelance front-end developer specializing in React & Next.js."
   },
   "nav": {
     "about": "About",
@@ -12,7 +12,8 @@
     "menuClose": "Close menu"
   },
   "hero": {
-    "greeting": "Full Stack Web Developer",
+    "greeting": "Front-end Web Developer",
+    "subtitle": "Specializing in React & Next.js",
     "firstName": "Mihailo",
     "lastName": "Dragićević",
     "tagline": "I don't build pretty websites. I build websites that make money — optimized for Google, lightning-fast, and built to turn visitors into clients.",
@@ -23,7 +24,7 @@
   "about": {
     "label": "About",
     "title": "Results, not promises.",
-    "text": "I build custom websites that deliver results. Every site I ship scores 95+ on all Lighthouse metrics and is optimized for speed, visibility, and conversion. I'm currently a second-year student at the Faculty of Computing and Informatics, where I'm constantly expanding my knowledge. I work directly with clients — no middlemen, no compromises.",
+    "text": "I build custom websites that deliver results. Every site I ship scores 95+ on all Lighthouse metrics and is optimized for speed, visibility, and conversion. I'm a front-end developer at heart, and I also handle basic backend work when a project needs it. I'm currently a second-year student at the Faculty of Computing and Informatics, where I'm constantly expanding my knowledge. I work directly with clients — no middlemen, no compromises.",
     "stats": {
       "experience": "year of experience",
       "projects": "projects delivered",
