@@ -6,7 +6,7 @@ import { NextIntlClientProvider, useMessages } from "next-intl";
 import { getTranslations, unstable_setRequestLocale } from "next-intl/server";
 
 import { locales, type Locale } from "@/i18n";
-import { SITE_URL, CONTACT_EMAIL } from "@/lib/data";
+import { SITE_URL, CONTACT_EMAIL, SOCIAL_LINKS } from "@/lib/data";
 import CustomCursor from "@/components/ui/CustomCursor";
 import Loader from "@/components/ui/Loader";
 import Navbar from "@/components/ui/Navbar";
@@ -80,6 +80,7 @@ function personJsonLd(locale: string) {
     email: `mailto:${CONTACT_EMAIL}`,
     telephone: "+381654152680",
     url: SITE_URL,
+    sameAs: SOCIAL_LINKS.map((link) => link.url),
     knowsAbout: [
       "React",
       "Next.js",

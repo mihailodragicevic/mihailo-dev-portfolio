@@ -133,7 +133,7 @@ export default function Hero() {
       </div>
 
       {/* Layer 3: bottom meta — location left, role right */}
-      <div className="relative z-10 flex items-end justify-between gap-6 px-6 pb-10 md:px-10">
+      <div className="relative z-10 flex items-end justify-between gap-6 px-6 pb-[3.75rem] md:px-10 md:pb-10">
         <p
           data-hero-fade
           className="max-w-[10rem] text-[0.65rem] uppercase leading-relaxed tracking-widest2 text-muted sm:max-w-none"

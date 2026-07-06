@@ -1,7 +1,27 @@
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://mihailodev.vercel.app";
 
-export const CONTACT_EMAIL = "mihailodragicevic99@gmail.com";
+export const CONTACT_EMAIL = "contact@mihailodev.com";
+
+export const SOCIAL_LINKS = [
+  {
+    key: "linkedin",
+    label: "LinkedIn",
+    url: "https://www.linkedin.com/in/mihailo-dragicevic-85bbb93b7/",
+  },
+  {
+    key: "upwork",
+    label: "Upwork",
+    url: "https://www.upwork.com/freelancers/~015541acdcc7756945",
+  },
+  {
+    key: "github",
+    label: "GitHub",
+    url: "https://github.com/mihailodragicevic",
+  },
+] as const;
+
+export type SocialKey = (typeof SOCIAL_LINKS)[number]["key"];
 
 export const WHATSAPP_PHONE_DISPLAY = "+381 65 415 26 80";
 export const WHATSAPP_URL = "https://wa.me/381654152680";
