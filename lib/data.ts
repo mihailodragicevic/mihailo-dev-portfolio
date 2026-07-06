@@ -19,6 +19,11 @@ export const SOCIAL_LINKS = [
     label: "GitHub",
     url: "https://github.com/mihailodragicevic",
   },
+  {
+    key: "facebook",
+    label: "Facebook",
+    url: "https://www.facebook.com/mihailo.dragicevic.2025/",
+  },
 ] as const;
 
 export type SocialKey = (typeof SOCIAL_LINKS)[number]["key"];
