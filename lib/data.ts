@@ -41,7 +41,7 @@ export const PROJECTS = [
   },
   {
     key: "borovic",
-    url: "https://svecana-sala-borovic.vercel.app/",
+    url: "https://salaborovic.pages.dev/",
     image: "/images/sala-borovic.png",
     tags: ["React", "CSS3", "Responsive", "Google Maps"],
     year: "2025",
