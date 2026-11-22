@@ -87,13 +87,18 @@ export default function About() {
     <section
       id="about"
       ref={rootRef}
-      className="relative z-10 bg-base py-28 shadow-[0_-40px_60px_-20px_rgba(0,0,0,0.7)] md:py-40"
+      className="relative z-10 overflow-hidden bg-base py-28 shadow-[0_-40px_60px_-20px_rgba(0,0,0,0.7)] md:py-40"
     >
       <span className="section-number -top-6 left-4 md:left-10" aria-hidden="true">
         01
       </span>
 
-      <div className="mx-auto grid max-w-6xl gap-14 px-6 md:grid-cols-[1.2fr_1fr] md:gap-20">
+      <span
+        aria-hidden="true"
+        className="aura aura-violet aura-drift right-[-8rem] top-[12%] h-[34rem] w-[34rem] opacity-50"
+      />
+
+      <div className="relative mx-auto grid max-w-6xl gap-14 px-6 md:grid-cols-[1.2fr_1fr] md:gap-20">
         <div>
           <p data-about-label className="section-label mb-6">
             {t("label")}

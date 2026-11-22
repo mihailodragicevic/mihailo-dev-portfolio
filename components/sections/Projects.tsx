@@ -56,7 +56,7 @@ function ProjectCard({
     <div
       ref={cardRef}
       data-project-card
-      className={`project-card group relative will-change-transform ${className}`}
+      className={`project-card card-premium group relative rounded-xl will-change-transform ${className}`}
     >
       <div className="overflow-hidden rounded-xl border border-line bg-surface">
         <a

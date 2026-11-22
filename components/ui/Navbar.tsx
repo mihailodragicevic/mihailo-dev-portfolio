@@ -86,7 +86,7 @@ export default function Navbar() {
           className="font-display text-lg italic tracking-wide text-fg"
           aria-label="MihailoDev"
         >
-          Mihailo<span className="text-accent">Dev</span>
+          Mihailo<span className="text-gradient">Dev</span>
         </a>
 
         <div className="hidden items-center gap-8 md:flex">

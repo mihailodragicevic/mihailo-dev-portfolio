@@ -59,7 +59,7 @@ export default function Footer() {
         className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-6 py-12 text-sm text-muted will-change-transform md:flex-row"
       >
         <p>
-          © {year} Mihailo<span className="text-accent">Dev</span> -{" "}
+          © {year} Mihailo<span className="text-gradient">Dev</span> -{" "}
           {t("rights")}
         </p>
         <ul className="flex items-center gap-5">

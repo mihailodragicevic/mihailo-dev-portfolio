@@ -297,6 +297,10 @@ export default function Contact() {
     >
       {/* Decorative accent spotlight — anchors the section to the brand */}
       <div className="contact-glow" aria-hidden="true" />
+      <span
+        aria-hidden="true"
+        className="aura aura-violet aura-drift left-[-8%] top-[-6%] h-[32rem] w-[32rem] opacity-45"
+      />
 
       <span
         className="section-number -top-2 left-1/2 -translate-x-1/2"
@@ -419,7 +423,7 @@ export default function Contact() {
 
           {/* ── Right: form card ───────────────────────────────────── */}
           <div data-contact-reveal>
-            <div className="relative rounded-3xl border border-line bg-surface/50 p-7 backdrop-blur-sm sm:p-9 md:p-10">
+            <div className="card-premium relative rounded-3xl border border-line bg-surface/50 p-7 backdrop-blur-sm sm:p-9 md:p-10">
               {status === "success" ? (
                 <div
                   className="success-panel flex flex-col items-center py-10 text-center"

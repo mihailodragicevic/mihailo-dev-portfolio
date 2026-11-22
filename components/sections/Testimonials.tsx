@@ -92,7 +92,12 @@ export default function Testimonials() {
         04
       </span>
 
-      <div className="mx-auto max-w-6xl px-6">
+      <span
+        aria-hidden="true"
+        className="aura aura-blue aura-drift left-[-10%] top-[-6%] h-[40rem] w-[40rem] opacity-45"
+      />
+
+      <div className="relative mx-auto max-w-6xl px-6">
         <p data-testi-label className="section-label mb-6">
           {t("label")}
         </p>
@@ -115,7 +120,7 @@ export default function Testimonials() {
               className="will-change-transform [transform-style:preserve-3d]"
             >
               {/* … inner figure keeps its own hover lift */}
-              <figure className="testi-card relative flex h-full flex-col rounded-3xl border border-line bg-surface/50 p-8 backdrop-blur-sm md:p-10">
+              <figure className="testi-card card-premium relative flex h-full flex-col rounded-3xl border border-line bg-surface/50 p-8 backdrop-blur-sm md:p-10">
                 {/* Decorative quote glyph */}
                 <span
                   aria-hidden="true"

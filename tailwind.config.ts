@@ -15,6 +15,7 @@ const config: Config = {
         fg: "#f5f5f5",
         muted: "#8a8a8e",
         accent: "#4F8EF7",
+        accent2: "#A78BFA",
       },
       fontFamily: {
         display: ["var(--font-display)", "Georgia", "serif"],

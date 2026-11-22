@@ -95,6 +95,15 @@ export default function Hero() {
         <div className="absolute inset-0 bg-base/30" />
       </div>
 
+      {/* Layer 0.5: ambient colour auras — adds depth to the flat black */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 overflow-hidden"
+      >
+        <span className="aura aura-blue aura-drift left-[-12%] top-[4%] h-[48rem] w-[48rem] opacity-70" />
+        <span className="aura aura-violet aura-drift bottom-[-14%] right-[-14%] h-[42rem] w-[42rem] opacity-60" />
+      </div>
+
       {/* Layer 1: noise + vignette */}
       <div
         aria-hidden="true"
@@ -142,7 +151,7 @@ export default function Hero() {
         </p>
 
         <div data-hero-fade className="text-right">
-          <p className="font-display text-xl leading-tight text-fg md:text-3xl">
+          <p className="text-gradient font-display text-xl leading-tight md:text-3xl">
             {t("greeting")}
           </p>
           <p className="mt-1 text-xs uppercase tracking-widest2 text-accent">

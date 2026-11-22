@@ -91,6 +91,11 @@ export default function Skills() {
         className="absolute left-[-10rem] top-1/2 hidden h-[28rem] w-[28rem] -translate-y-1/2 opacity-30 lg:block"
       />
 
+      <span
+        aria-hidden="true"
+        className="aura aura-violet aura-drift right-[-10rem] top-[-4rem] hidden h-[34rem] w-[34rem] opacity-50 lg:block"
+      />
+
       <div className="relative z-10 mx-auto max-w-6xl px-6">
         <p data-skills-label className="section-label mb-6">
           {t("label")}

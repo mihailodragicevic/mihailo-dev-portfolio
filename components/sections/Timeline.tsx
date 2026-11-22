@@ -61,7 +61,7 @@ export default function Timeline() {
     <section
       id="timeline"
       ref={rootRef}
-      className="relative border-t border-line py-28 md:py-40"
+      className="relative overflow-hidden border-t border-line py-28 md:py-40"
     >
       <span
         className="section-number -top-6 left-4 md:left-10"
@@ -70,7 +70,12 @@ export default function Timeline() {
         02
       </span>
 
-      <div className="mx-auto max-w-4xl px-6">
+      <span
+        aria-hidden="true"
+        className="aura aura-blue aura-drift left-[-10rem] top-[18%] h-[32rem] w-[32rem] opacity-40"
+      />
+
+      <div className="relative mx-auto max-w-4xl px-6">
         <p data-timeline-label className="section-label mb-6">
           {t("label")}
         </p>
@@ -86,7 +91,7 @@ export default function Timeline() {
           <span
             ref={lineRef}
             aria-hidden="true"
-            className="absolute left-0 top-1 block h-[calc(100%-0.25rem)] w-px origin-top bg-gradient-to-b from-accent/70 via-accent/30 to-accent/0 will-change-transform"
+            className="absolute left-0 top-1 block h-[calc(100%-0.25rem)] w-px origin-top bg-gradient-to-b from-accent/80 via-accent2/50 to-accent/0 will-change-transform"
           />
 
           {TIMELINE.map((item) => (
