@@ -27,7 +27,7 @@ const sr = {
     owner: "Pregled za vlasnika: dnevni promet i prodaja po jelu",
     steps: [
       { title: "Kupac poruči", text: "Jelo, prilozi i jedan dodir, bez poziva." },
-      { title: "Radnik prihvati", text: "Velika dugmad, jer se u kuhinji radi brzo i masnim rukama." },
+      { title: "Radnik prihvati", text: "Velika dugmad, jer se u kuhinji radi brzo." },
       { title: "Kupac prati", text: "Vidi da se sprema i dobija obaveštenje kad je gotovo." },
       { title: "Vlasnik vidi promet", text: "Porudžbine, prihod i prodaja po jelu, sa svog telefona." },
     ],
@@ -113,7 +113,7 @@ const en: Dictionary = {
     owner: "Owner overview: daily revenue and sales per dish",
     steps: [
       { title: "The customer orders", text: "A meal, sides and one tap, no phone call." },
-      { title: "The staff accept", text: "Big buttons, because kitchen hands are greasy and in a hurry." },
+      { title: "The staff accept", text: "Big buttons, because the kitchen works fast." },
       { title: "The customer follows", text: "They see it being made and get a notification when it is done." },
       { title: "The owner sees the day", text: "Orders, revenue and sales per dish, on their own phone." },
     ],
