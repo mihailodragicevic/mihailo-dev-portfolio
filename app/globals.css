@@ -236,6 +236,8 @@ html{scroll-behavior:auto}
 @keyframes side-in{from{translate:0 26px;opacity:0}}
 @keyframes strip-in{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
 
+.strip+.strip{margin-left:-1px}
+
 .skip{position:absolute;left:12px;top:-80px;z-index:100;background:#0E1012;color:#E3E5E6!important;padding:14px 20px;font-weight:600}
 .skip:focus{top:12px}
 .err{display:block;margin-top:8px;font-size:16px;font-weight:600}
