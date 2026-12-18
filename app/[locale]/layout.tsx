@@ -1,132 +1,61 @@
-import type { Metadata } from "next";
-import type { ReactNode } from "react";
-import { Inter, Playfair_Display } from "next/font/google";
+import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
-import { NextIntlClientProvider, useMessages } from "next-intl";
-import { getTranslations, unstable_setRequestLocale } from "next-intl/server";
-
-import { locales, type Locale } from "@/i18n";
-import { SITE_URL, CONTACT_EMAIL, SOCIAL_LINKS } from "@/lib/data";
-import CustomCursor from "@/components/ui/CustomCursor";
-import Loader from "@/components/ui/Loader";
-import Navbar from "@/components/ui/Navbar";
-import Footer from "@/components/ui/Footer";
-import SmoothScroll from "@/components/ui/SmoothScroll";
-
+import type { ReactNode } from "react";
+import { dictionaries } from "@/content/dictionary";
+import { isLocale, locales, site } from "@/content/site";
 import "../globals.css";
 
-const inter = Inter({
-  subsets: ["latin", "latin-ext"],
-  variable: "--font-sans",
-  display: "swap",
-});
+type Props = { children: ReactNode; params: Promise<{ locale: string }> };
 
-const playfair = Playfair_Display({
-  subsets: ["latin", "latin-ext"],
-  variable: "--font-display",
-  display: "swap",
-});
+export const dynamicParams = false;
+export const generateStaticParams = () => locales.map((locale) => ({ locale }));
 
-export function generateStaticParams() {
-  return locales.map((locale) => ({ locale }));
-}
+export const viewport: Viewport = { themeColor: "#E3E5E6", width: "device-width", initialScale: 1 };
 
-export async function generateMetadata({
-  params: { locale },
-}: {
-  params: { locale: string };
-}): Promise<Metadata> {
-  const t = await getTranslations({ locale, namespace: "meta" });
-
+export async function generateMetadata({ params }: Omit<Props, "children">): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
+  const t = dictionaries[locale];
+  const image = { url: `/og/${locale}.jpg`, width: 1200, height: 630, alt: t.meta.ogAlt };
   return {
-    metadataBase: new URL(SITE_URL),
-    title: t("title"),
-    description: t("description"),
+    metadataBase: new URL(site.url),
+    title: t.meta.title,
+    description: t.meta.description,
+    authors: [{ name: site.person, url: site.url }],
+    creator: site.person,
     alternates: {
       canonical: `/${locale}`,
-      languages: {
-        sr: "/sr",
-        en: "/en",
-        "x-default": "/sr",
-      },
+      languages: { sr: "/sr", en: "/en", "x-default": "/" },
     },
     openGraph: {
-      title: t("title"),
-      description: t("description"),
+      type: "profile",
       url: `/${locale}`,
-      siteName: "MihailoDev",
-      locale: locale === "sr" ? "sr_RS" : "en_US",
-      type: "website",
+      siteName: site.brand,
+      title: t.meta.title,
+      description: t.meta.description,
+      locale: t.ogLocale,
+      alternateLocale: locales.filter((l) => l !== locale).map((l) => dictionaries[l].ogLocale),
+      images: [image],
     },
-    twitter: {
-      card: "summary_large_image",
-      title: t("title"),
-      description: t("description"),
+    twitter: { card: "summary_large_image", title: t.meta.title, description: t.meta.description, images: [image] },
+    icons: {
+      icon: [{ url: "/favicon.svg", type: "image/svg+xml" }, { url: "/favicon-48.png", sizes: "48x48", type: "image/png" }],
+      apple: "/apple-touch-icon.png",
     },
-    robots: {
-      index: true,
-      follow: true,
-    },
+    robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
+    formatDetection: { telephone: false },
   };
 }
 
-function personJsonLd(locale: string) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    name: "Mihailo Dragićević",
-    alternateName: "MihailoDev",
-    jobTitle: "Front-end Web Developer",
-    email: `mailto:${CONTACT_EMAIL}`,
-    telephone: "+381654152680",
-    url: SITE_URL,
-    sameAs: SOCIAL_LINKS.map((link) => link.url),
-    knowsAbout: [
-      "React",
-      "Next.js",
-      "TypeScript",
-      "Node.js",
-      "PostgreSQL",
-      "REST API",
-      "Web Performance",
-      "SEO",
-    ],
-    nationality: { "@type": "Country", name: "Serbia" },
-  };
-}
-
-export default function LocaleLayout({
-  children,
-  params: { locale },
-}: {
-  children: ReactNode;
-  params: { locale: string };
-}) {
-  if (!locales.includes(locale as Locale)) notFound();
-  unstable_setRequestLocale(locale);
-
-  // eslint-disable-next-line react-hooks/rules-of-hooks
-  const messages = useMessages();
-
+export default async function LocaleLayout({ children, params }: Props) {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
   return (
-    <html lang={locale} className={`${inter.variable} ${playfair.variable}`}>
-      <body className="is-loading">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(personJsonLd(locale)),
-          }}
-        />
-        <NextIntlClientProvider locale={locale} messages={messages}>
-          <SmoothScroll>
-            <Loader />
-            <CustomCursor />
-            <Navbar />
-            <main id="top">{children}</main>
-            <Footer />
-          </SmoothScroll>
-        </NextIntlClientProvider>
-      </body>
+    <html lang={dictionaries[locale].htmlLang}>
+      <head>
+        <link rel="preload" href="/fonts/mona-sans.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+      </head>
+      <body>{children}</body>
     </html>
   );
 }

@@ -1,13 +1,13 @@
 import type { MetadataRoute } from "next";
-import { SITE_URL } from "@/lib/data";
+import { site } from "@/content/site";
 
+export const dynamic = "force-static";
+
+/** Dozvoljeni su svi, i pretraživači i AI asistenti. */
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: {
-      userAgent: "*",
-      allow: "/",
-      disallow: "/api/",
-    },
-    sitemap: `${SITE_URL}/sitemap.xml`,
+    rules: { userAgent: "*", allow: "/", disallow: "/api/" },
+    sitemap: `${site.url}/sitemap.xml`,
+    host: site.url,
   };
 }
