@@ -12,7 +12,7 @@ export const site = {
   whatsapp: "https://wa.me/381654152680",
   town: "Bogatić",
   social: [
-    { name: "LinkedIn", url: "https://www.linkedin.com/in/mihailo-dragicevic-85bbb93b7/" },
+    { name: "LinkedIn", url: "https://www.linkedin.com/in/mihailodragicevic/" },
     { name: "Upwork", url: "https://www.upwork.com/freelancers/~015541acdcc7756945" },
     { name: "GitHub", url: "https://github.com/mihailodragicevic" },
     { name: "Facebook", url: "https://www.facebook.com/mihailo.dragicevic.2025/" },
