@@ -19,4 +19,4 @@ My personal portfolio website - a cinematic, animation-driven experience showcas
 
 ## 📫 Contact
 - Website: [mihailodev.com](https://mihailodev.com)
-- Email: kontakt@mihailodev.com
+- Email: contact@mihailodev.com
