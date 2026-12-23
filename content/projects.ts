@@ -39,8 +39,8 @@ export const projects: Project[] = [
     name: "Apartman Dragićević",
     year: 2025,
     home: true,
-    bg: "#DA6F3C",
-    fg: "#1C0C04",
+    bg: "#EC8037",
+    fg: "#3B2A1E",
     layout: "split",
     kind: { sr: "Sajt za smeštaj, na mreži", en: "Accommodation website, live" },
     status: "live",
@@ -62,16 +62,16 @@ export const projects: Project[] = [
       role: { sr: "vlasnica", en: "owner" },
     },
     desktop: {
-      name: "apartman-desk", widths: [720, 1373], width: 1373, height: 860,
+      name: "apartman-naslovna", widths: [720, 1373], width: 1373, height: 860,
       alt: { sr: "Početna strana sajta Apartman Dragićević", en: "Home page of the Apartman Dragićević website" },
     },
     second: {
-      name: "apartman-gal", widths: [480, 800, 1373], width: 1373, height: 840,
-      alt: { sr: "Galerija na sajtu Apartman Dragićević", en: "Gallery on the Apartman Dragićević website" },
+      name: "apartman-rezervacija", widths: [480, 800, 1373], width: 1373, height: 840,
+      alt: { sr: "Rezervacija na sajtu Apartman Dragićević: izbor noći u kalendaru i ukupna cena", en: "Booking on the Apartman Dragićević website: picking nights in the calendar and the total price" },
     },
     phone: {
-      name: "apartman-phone", widths: [300, 600], width: 600, height: 1230,
-      alt: { sr: "Sajt Apartman Dragićević na telefonu", en: "Apartman Dragićević website on a phone" },
+      name: "apartman-telefon", widths: [300, 600], width: 600, height: 1230,
+      alt: { sr: "Sajt Apartman Dragićević na telefonu: izbor boje svetla u kupatilu", en: "Apartman Dragićević website on a phone: picking the bathroom light colour" },
     },
   },
   {
