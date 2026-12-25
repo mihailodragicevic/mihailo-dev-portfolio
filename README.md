@@ -15,7 +15,7 @@ npm run preview    # gradnja i prikaz sa pravim Cloudflare funkcijama
 
 | Šta | Gde |
 | --- | --- |
-| Tekstovi, oba jezika | `content/dictionary.ts` |
+| Tekstovi sajta | `content/dictionary.ts` |
 | Projekti | `content/projects.ts` |
 | Kontakt podaci i mreže | `content/site.ts` |
 | Izgled | `app/globals.css` |
@@ -26,7 +26,7 @@ npm run preview    # gradnja i prikaz sa pravim Cloudflare funkcijama
 ## Novi projekat
 
 1. Slike stavi u `public/img` kao `ime-širina.avif` i `ime-širina.webp`.
-2. Dodaj stavku u `content/projects.ts`: ime, boje, opis na oba jezika, link i `layout` (`split` ili `wide`).
+2. Dodaj stavku u `content/projects.ts`: ime, boje, opis na engleskom, link i `layout` (`split` ili `wide`).
 3. `home: true` ga stavlja na početnu. Drži najviše tri do četiri.
 
 Traka u boji, odeljak, strukturirani podaci i `llms.txt` se prave sami.
