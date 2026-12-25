@@ -113,6 +113,17 @@ export function Project({ project, locale, t }: Props) {
             <div className="up stack tight">
               {project.note && <p className="strong">{project.note[locale]}</p>}
               <p className="lead">{project.lead[locale]}</p>
+              {project.links && (
+                <div className="g-links">
+                  {project.links.map((link, i) => (
+                    <a key={link.url} className={i === 0 ? "btn" : "lnk"} href={link.url} target="_blank" rel="noopener">
+                      {link.label[locale]}
+                      <span className="sro">, {project.name}, {t.newTab}</span>
+                      {i === 0 && <Arrow />}
+                    </a>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
           <GrilFlow t={t.gril} />
