@@ -1,12 +1,11 @@
 import type { CSSProperties } from "react";
-import type { Locale } from "@/content/site";
 import type { Dictionary } from "@/content/dictionary";
 import type { Project as ProjectData } from "@/content/projects";
 import { Arrow } from "./Arrow";
 import { GrilFlow } from "./GrilFlow";
 import { Pic } from "./Pic";
 
-type Props = { project: ProjectData; locale: Locale; t: Dictionary };
+type Props = { project: ProjectData; t: Dictionary };
 
 export const tone = (project: ProjectData) =>
   ({ "--bg": project.bg, "--fg": project.fg }) as CSSProperties;
@@ -22,81 +21,81 @@ function OpenSite({ project, t }: { project: ProjectData; t: Dictionary }) {
   );
 }
 
-function Quote({ project, locale }: { project: ProjectData; locale: Locale }) {
+function Quote({ project }: { project: ProjectData }) {
   if (!project.quote) return null;
   return (
     <figure className="up">
-      <blockquote className="quote">{project.quote.text[locale]}</blockquote>
-      <figcaption className="by">{project.quote.by}, {project.quote.role[locale]}</figcaption>
+      <blockquote className="quote">{project.quote.text}</blockquote>
+      <figcaption className="by">{project.quote.by}, {project.quote.role}</figcaption>
     </figure>
   );
 }
 
-function Phone({ project, locale, sizes }: { project: ProjectData; locale: Locale; sizes: string }) {
+function Phone({ project, sizes }: { project: ProjectData; sizes: string }) {
   if (!project.phone) return null;
   return (
     <div className="ph">
-      <Pic {...project.phone} alt={project.phone.alt[locale]} sizes={sizes} />
+      <Pic {...project.phone} alt={project.phone.alt} sizes={sizes} />
     </div>
   );
 }
 
-function Split({ project, locale, t }: Props) {
+function Split({ project, t }: Props) {
   return (
     <div className="a-grid">
       <div className="a-text">
         <div className="up stack">
-          <p className="lead">{project.lead[locale]}</p>
-          {project.note && <p>{project.note[locale]}</p>}
+          <p className="lead">{project.lead}</p>
+          {project.note && <p>{project.note}</p>}
           <OpenSite project={project} t={t} />
         </div>
-        <Quote project={project} locale={locale} />
+        <Quote project={project} />
       </div>
       <div className="a-media">
         {project.desktop && (
           <div className="a-m1">
-            <Pic {...project.desktop} className="shot up" alt={project.desktop.alt[locale]} sizes="(max-width: 1120px) 96vw, 62vw" />
+            <Pic {...project.desktop} className="shot up" alt={project.desktop.alt} sizes="(max-width: 1120px) 96vw, 62vw" />
           </div>
         )}
         {project.second && (
           <div className="a-m2" data-speed="-.16">
-            <Pic {...project.second} className="shot" alt={project.second.alt[locale]} sizes="(max-width: 1120px) 60vw, 34vw" />
+            <Pic {...project.second} className="shot" alt={project.second.alt} sizes="(max-width: 1120px) 60vw, 34vw" />
           </div>
         )}
         <div className="a-m3" data-speed="-.3">
-          <Phone project={project} locale={locale} sizes="(max-width: 640px) 142px, 228px" />
+          <Phone project={project} sizes="(max-width: 640px) 142px, 228px" />
         </div>
       </div>
     </div>
   );
 }
 
-function Wide({ project, locale, t }: Props) {
+function Wide({ project, t }: Props) {
   return (
     <>
       <div className="b-media">
         <div data-tilt>
           {project.desktop && (
-            <Pic {...project.desktop} className="shot" alt={project.desktop.alt[locale]} sizes="94vw" />
+            <Pic {...project.desktop} className="shot" alt={project.desktop.alt} sizes="94vw" />
           )}
         </div>
       </div>
       <div className="b-grid">
         <div className="up stack">
-          <p className="lead">{project.lead[locale]}</p>
-          {project.note && <p>{project.note[locale]}</p>}
+          <p className="lead">{project.lead}</p>
+          {project.note && <p>{project.note}</p>}
           <OpenSite project={project} t={t} />
         </div>
-        <Quote project={project} locale={locale} />
+        <Quote project={project} />
         <div className="b-phone" data-speed="-.18">
-          <Phone project={project} locale={locale} sizes="(max-width: 640px) 170px, 260px" />
+          <Phone project={project} sizes="(max-width: 640px) 170px, 260px" />
         </div>
       </div>
     </>
   );
 }
 
-export function Project({ project, locale, t }: Props) {
+export function Project({ project, t }: Props) {
   const title = (
     <h3 className="disp p-title wd">
       {project.nameLines
@@ -111,13 +110,13 @@ export function Project({ project, locale, t }: Props) {
           <div className="g-head">
             {title}
             <div className="up stack tight">
-              {project.note && <p className="strong">{project.note[locale]}</p>}
-              <p className="lead">{project.lead[locale]}</p>
+              {project.note && <p className="strong">{project.note}</p>}
+              <p className="lead">{project.lead}</p>
               {project.links && (
                 <div className="g-links">
                   {project.links.map((link, i) => (
                     <a key={link.url} className={i === 0 ? "btn" : "lnk"} href={link.url} target="_blank" rel="noopener">
-                      {link.label[locale]}
+                      {link.label}
                       <span className="sro">, {project.name}, {t.newTab}</span>
                       {i === 0 && <Arrow />}
                     </a>
@@ -131,7 +130,7 @@ export function Project({ project, locale, t }: Props) {
       ) : (
         <>
           {title}
-          {project.layout === "split" ? <Split project={project} locale={locale} t={t} /> : <Wide project={project} locale={locale} t={t} />}
+          {project.layout === "split" ? <Split project={project} t={t} /> : <Wide project={project} t={t} />}
         </>
       )}
     </article>

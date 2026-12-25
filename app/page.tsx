@@ -1,29 +1,23 @@
-import { notFound } from "next/navigation";
-import { AiDemo } from "@/components/AiDemo";
-import { AiSlot } from "@/components/AiSlot";
 import { Arrow } from "@/components/Arrow";
 import { Contact } from "@/components/Contact";
 import { Motion } from "@/components/Motion";
 import { Nav } from "@/components/Nav";
 import { Pic } from "@/components/Pic";
 import { Project, tone } from "@/components/Project";
-import { dictionaries } from "@/content/dictionary";
+import { t } from "@/content/dictionary";
 import { homeProjects } from "@/content/projects";
-import { isLocale, site } from "@/content/site";
+import { site } from "@/content/site";
 import { jsonLd } from "@/lib/jsonld";
 
 const PAPER = { "data-bg": "#E3E5E6", "data-fg": "#0E1012" };
 
-export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = await params;
-  if (!isLocale(locale)) notFound();
-  const t = dictionaries[locale];
+export default function Home() {
   const [firstName, lastName] = site.person.split(" ");
 
   return (
     <div className="pg">
-      <a className="skip" href="#projekti">{t.skip}</a>
-      <Nav locale={locale} t={t.nav} />
+      <a className="skip" href="#projects">{t.skip}</a>
+      <Nav t={t.nav} />
 
       <main>
         <section id="top" className="hero sec c-paper" {...PAPER}>
@@ -39,30 +33,30 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           <div className="hero-l">
             <p className="lead">{t.hero.lead}</p>
             <div className="hero-cta">
-              <a className="btn" href="#projekti">{t.hero.cta}<Arrow /></a>
-              <a className="lnk" href="#kontakt">{t.hero.write}</a>
+              <a className="btn" href="#projects">{t.hero.cta}<Arrow /></a>
+              <a className="lnk" href="#contact">{t.hero.write}</a>
             </div>
           </div>
           <div className="hero-r"><p>{t.hero.side}</p></div>
         </section>
 
-        <section id="projekti" aria-labelledby="projekti-h">
-          <h2 id="projekti-h" className="sro">{t.nav.projects}</h2>
+        <section id="projects" aria-labelledby="projects-h">
+          <h2 id="projects-h" className="sro">{t.nav.projects}</h2>
           <div className="strips">
             {homeProjects.map((project) => (
               <a key={project.id} className="strip" href={`#${project.id}`} style={tone(project)}>
                 <b>{project.name}</b>
-                <span>{project.kind[locale]}</span>
+                <span>{project.kind}</span>
               </a>
             ))}
           </div>
           {homeProjects.map((project) => (
-            <Project key={project.id} project={project} locale={locale} t={t} />
+            <Project key={project.id} project={project} t={t} />
           ))}
         </section>
 
-        <section id="usluge" className="sec c-paper" aria-labelledby="usluge-h" {...PAPER}>
-          <h2 id="usluge-h" className="disp s-title up">{t.services.title}</h2>
+        <section id="services" className="sec c-paper" aria-labelledby="services-h" {...PAPER}>
+          <h2 id="services-h" className="disp s-title up">{t.services.title}</h2>
           <div>
             {t.services.items.map((item) => (
               <div key={item.name} className="row" data-row>
@@ -73,21 +67,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           </div>
         </section>
 
-        <section id="ai" className="sec c-ink" aria-labelledby="ai-h" data-bg="#0E1012" data-fg="#E3E5E6">
-          <div className="ai-grid">
-            <div>
-              <h2 id="ai-h" className="disp ai-h">{t.ai.title} <AiSlot words={t.ai.words} /></h2>
-              <div className="ai-text up">
-                <p className="lead">{t.ai.lead}</p>
-                <p>{t.ai.search}</p>
-              </div>
-            </div>
-            <AiDemo t={t.ai} />
-          </div>
-        </section>
-
-        <section id="o-meni" className="sec c-paper" aria-labelledby="o-meni-h" {...PAPER}>
-          <h2 id="o-meni-h" className="sro">{t.about.title}</h2>
+        <section id="about" className="sec c-paper s-about" aria-labelledby="about-h" {...PAPER}>
+          <h2 id="about-h" className="sro">{t.about.title}</h2>
           <p className="bio" data-bio><span>{t.about.bio}</span></p>
           <ol className="road">
             {t.about.road.map((item) => (
@@ -100,8 +81,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           </ol>
         </section>
 
-        <section id="kontakt" className="sec c-pick" aria-labelledby="kontakt-h" data-bg="oklch(.81 .125 var(--hue))" data-fg="#0E1012">
-          <h2 id="kontakt-h" className="disp p-title wd">
+        <section id="contact" className="sec c-pick" aria-labelledby="contact-h" data-bg="oklch(.81 .125 var(--hue))" data-fg="#0E1012">
+          <h2 id="contact-h" className="disp p-title wd">
             <span className="ln">{t.contact.title[0]} </span>
             <span className="ln">{t.contact.title[1]}</span>
           </h2>
@@ -119,7 +100,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       </main>
 
       <Motion />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd(locale)).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd()).replace(/</g, "\\u003c") }} />
     </div>
   );
 }

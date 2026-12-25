@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type { Dictionary } from "@/content/dictionary";
 import { Pic } from "./Pic";
 import { useLive } from "./useLive";
 
-const STEP_MS = 4200;
+/** Koliko dugo traje jedan korak. Ista vrednost puni i liniju iznad koraka. */
+const STEP_MS = 3000;
 
 /** Koji telefon je u prvom planu na kom koraku. */
 const ACTIVE = ["kp", "rd", "kp", "pn"] as const;
@@ -40,7 +41,7 @@ export function GrilFlow({ t }: { t: Dictionary["gril"] }) {
 
   return (
     <>
-      <div ref={ref} className="stage" data-step={step} lang="sr-Latn">
+      <div ref={ref} className="stage" data-step={step}>
         <div className={dev("kp")}>
           {["meni", "status"].map((n) => <Screen key={n} name={n} alt={alt[n]} on={CUSTOMER[step] === n} />)}
         </div>
@@ -52,7 +53,7 @@ export function GrilFlow({ t }: { t: Dictionary["gril"] }) {
         </div>
       </div>
 
-      <ol className="steps" data-auto={auto ? "1" : "0"}>
+      <ol className="steps" data-auto={auto ? "1" : "0"} style={{ "--step": `${STEP_MS}ms` } as CSSProperties}>
         {t.steps.map((item, i) => (
           <li key={item.title}>
             <button type="button" className="step" aria-pressed={step === i} onClick={() => { setManual(true); setStep(i); }}>

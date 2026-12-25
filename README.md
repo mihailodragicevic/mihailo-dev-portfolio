@@ -1,12 +1,12 @@
 # mihailodev.com
 
-Portfolio Mihaila Dragićevića. Next.js sajt koji se gradi kao čist HTML i radi na Cloudflare Pages, na srpskom (`/sr`) i engleskom (`/en`).
+Portfolio Mihaila Dragićevića. Next.js sajt koji se gradi kao čist HTML i radi na Cloudflare Pages. Sajt je samo na engleskom, na `/`; stare adrese `/sr` i `/en` vode na početnu (`public/_redirects`).
 
 ## Rad na sajtu
 
 ```bash
 npm install
-npm run dev        # razvoj, http://localhost:3000/sr
+npm run dev        # razvoj, http://localhost:3000
 npm test           # provere kontakt forme i izbora jezika
 npm run preview    # gradnja i prikaz sa pravim Cloudflare funkcijama
 ```

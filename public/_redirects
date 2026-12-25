@@ -1,0 +1,9 @@
+# Sajt je samo na engleskom. Stare adrese vode na početnu.
+/sr / 301
+/sr/ / 301
+/sr/* / 301
+/en / 301
+/en/ / 301
+/en/* / 301
+/og/en.jpg /og.jpg 301
+/og/sr.jpg /og.jpg 301

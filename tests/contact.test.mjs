@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { beforeEach, test } from "node:test";
 import { onRequestPost } from "../functions/api/contact.ts";
-import { onRequest as home } from "../functions/index.ts";
+import { readFile } from "node:fs/promises";
 
 const good = { name: "Ana", email: "ana@primer.rs", message: "Treba mi sajt za salon.", color: "mint", elapsed: 9000, website: "" };
 let mails, store, resendStatus;
@@ -84,12 +84,10 @@ test("šesta poruka za deset minuta je zaustavljena", async () => {
   assert.equal(mails.length, 5);
 });
 
-test("početna adresa bira jezik", async () => {
-  const go = async (language) =>
-    new URL((await home({ request: new Request("https://mihailodev.com/?a=1", { headers: language ? { "Accept-Language": language } : {} }) })).headers.get("Location"));
-  assert.equal((await go("sr-RS,sr;q=0.9")).pathname, "/sr");
-  assert.equal((await go("hr")).pathname, "/sr");
-  assert.equal((await go("en-US,en;q=0.9")).pathname, "/en");
-  assert.equal((await go("")).pathname, "/sr");
-  assert.equal((await go("de")).search, "?a=1");
+test("stare adrese na srpskom i engleskom vode na početnu", async () => {
+  const rules = (await readFile(new URL("../public/_redirects", import.meta.url), "utf8"))
+    .split("\n").filter((line) => line && !line.startsWith("#")).map((line) => line.trim().split(/\s+/));
+  for (const from of ["/sr", "/sr/", "/sr/*", "/en", "/en/", "/en/*"]) {
+    assert.deepEqual(rules.find(([path]) => path === from)?.slice(1), ["/", "301"], from);
+  }
 });

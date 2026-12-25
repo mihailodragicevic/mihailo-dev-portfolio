@@ -56,20 +56,20 @@ export function Contact({ t, colors }: { t: Dictionary["contact"]; colors: strin
 
   const field = (name: ContactError) => ({
     name,
-    id: `polje-${name}`,
+    id: `field-${name}`,
     "aria-invalid": errors.includes(name) || undefined,
-    "aria-describedby": errors.includes(name) ? `greska-${name}` : undefined,
+    "aria-describedby": errors.includes(name) ? `error-${name}` : undefined,
   });
   const problem = (name: ContactError) =>
-    errors.includes(name) && <span className="err" id={`greska-${name}`}>{t.errors[name]}</span>;
+    errors.includes(name) && <span className="err" id={`error-${name}`}>{t.errors[name]}</span>;
 
   return (
     <div className="k-grid">
       <div className="k-left">
         <div>
-          <label htmlFor="boja" className="lead pick">{t.pick} <b>{color}</b>.</label>
+          <label htmlFor="project-color" className="lead pick">{t.pick} <b>{color}</b>.</label>
           <input
-            id="boja" className="hue" type="range" min={0} max={360} value={hue}
+            id="project-color" className="hue" type="range" min={0} max={360} value={hue}
             aria-valuetext={color} onChange={(event) => pick(Number(event.target.value))}
           />
         </div>
@@ -80,17 +80,17 @@ export function Contact({ t, colors }: { t: Dictionary["contact"]; colors: strin
       </div>
       <form onSubmit={send} noValidate>
         <div className="fld">
-          <label htmlFor="polje-name">{t.name}</label>
+          <label htmlFor="field-name">{t.name}</label>
           <input type="text" autoComplete="name" maxLength={100} required {...field("name")} />
           {problem("name")}
         </div>
         <div className="fld">
-          <label htmlFor="polje-email">{t.email}</label>
+          <label htmlFor="field-email">{t.email}</label>
           <input type="email" autoComplete="email" maxLength={254} required {...field("email")} />
           {problem("email")}
         </div>
         <div className="fld">
-          <label htmlFor="polje-message">{t.message}</label>
+          <label htmlFor="field-message">{t.message}</label>
           <textarea rows={3} maxLength={5000} required {...field("message")} />
           {problem("message")}
         </div>

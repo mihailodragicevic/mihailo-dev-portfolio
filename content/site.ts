@@ -1,7 +1,3 @@
-export const locales = ["sr", "en"] as const;
-export type Locale = (typeof locales)[number];
-export const isLocale = (value: string): value is Locale => (locales as readonly string[]).includes(value);
-
 export const site = {
   url: "https://mihailodev.com",
   brand: "MihailoDev",
