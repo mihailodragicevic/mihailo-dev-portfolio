@@ -6,7 +6,7 @@ import { Pic } from "./Pic";
 import { useLive } from "./useLive";
 
 /** Koliko dugo traje jedan korak. Ista vrednost puni i liniju iznad koraka. */
-const STEP_MS = 3000;
+const STEP_MS = 1500;
 
 /** Koji telefon je u prvom planu na kom koraku. */
 const ACTIVE = ["kp", "rd", "kp", "pn"] as const;
