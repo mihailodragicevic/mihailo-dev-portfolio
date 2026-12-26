@@ -97,8 +97,8 @@ a:hover{color:inherit}
 .row{display:grid;grid-template-columns:minmax(0,9fr) minmax(0,4fr);gap:56px;align-items:center;padding:24px 0;border-top:2px solid var(--fg)}
 .row:last-child{border-bottom:2px solid var(--fg)}
 .row h3{font-size:5.7cqw;line-height:1.12;font-weight:660;letter-spacing:-.035em;font-stretch:100%;white-space:nowrap;transition:font-stretch .7s var(--ease)}
-.pg[data-flow="1"] .row h3{font-stretch:76%}
-.pg[data-flow="1"] .row.on h3{font-stretch:118%}
+/* usluge se šire samo kad je miš iznad njih, ne na skrol */
+@media (hover:hover) and (pointer:fine){.row h3{font-stretch:76%}.row:hover h3{font-stretch:118%}}
 
 
 /* o meni */

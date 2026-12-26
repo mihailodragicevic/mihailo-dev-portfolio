@@ -19,7 +19,6 @@ export function Motion() {
     const sections = all("[data-bg]");
     const layers = all("[data-speed]");
     const tilts = all("[data-tilt]");
-    const rows = all("[data-row]");
     const bio = one("[data-bio]");
     const first = one("[data-hero-a]");
     const last = one("[data-hero-b]");
@@ -31,10 +30,6 @@ export function Motion() {
     let x = 0;
     let targetX = 0;
     let current: HTMLElement | null = null;
-    // Usluge: uvek je široka samo jedna stavka. Miš bira stavku dok se pomera,
-    // a čim se stranica skroluje, bira je sredina ekrana.
-    let active = -1;
-    let hovered = -1;
 
     const hero = () => {
       const width = root.offsetWidth;
@@ -54,7 +49,6 @@ export function Motion() {
       const section = sections.filter((el) => el.getBoundingClientRect().top <= height * 0.56).pop() ?? sections[0];
       const layerBoxes = layers.map((el) => el.parentElement!.getBoundingClientRect());
       const tiltBoxes = tilts.map((el) => el.parentElement!.getBoundingClientRect());
-      const rowBoxes = rows.map((el) => el.getBoundingClientRect());
       const bioBox = bio?.getBoundingClientRect();
 
       if (section && section !== current) {
@@ -89,18 +83,6 @@ export function Motion() {
           : "";
       });
 
-      if (hovered >= 0) active = hovered;
-      else {
-        const gap = (box: DOMRect) => Math.abs(box.top + box.height / 2 - height / 2);
-        let nearest = -1;
-        rowBoxes.forEach((box, i) => {
-          if (nearest < 0 || gap(box) < gap(rowBoxes[nearest])) nearest = i;
-        });
-        // Mala zadrška, da se stavke ne smenjuju tamo-amo na samoj granici.
-        if (active < 0 || nearest < 0 || gap(rowBoxes[nearest]) < gap(rowBoxes[active]) - 24) active = nearest;
-      }
-      rows.forEach((el, i) => el.classList.toggle("on", i === active));
-
       if (bio && bioBox) {
         const p = moving ? Math.max(0, Math.min(1, (height * 0.86 - bioBox.top) / (bioBox.height + height * 0.28))) : 1;
         bio.style.setProperty("--p", `${(p * 100).toFixed(1)}%`);
@@ -109,24 +91,6 @@ export function Motion() {
 
     const request = () => {
       if (!frame) frame = requestAnimationFrame(paint);
-    };
-    const scroll = () => {
-      hovered = -1;
-      request();
-    };
-    const list = rows[0]?.parentElement;
-    const hover = (event: PointerEvent) => {
-      if (event.pointerType !== "mouse") return;
-      const row = (event.target as Element).closest<HTMLElement>("[data-row]");
-      const index = row ? rows.indexOf(row) : -1;
-      if (index !== hovered) {
-        hovered = index;
-        request();
-      }
-    };
-    const leave = () => {
-      hovered = -1;
-      request();
     };
     const drift = () => {
       x += (targetX - x) * 0.08;
@@ -152,9 +116,7 @@ export function Motion() {
 
     paint();
     root.dataset.flow = "1";
-    window.addEventListener("scroll", scroll, { passive: true });
-    list?.addEventListener("pointermove", hover, { passive: true });
-    list?.addEventListener("pointerleave", leave);
+    window.addEventListener("scroll", request, { passive: true });
     window.addEventListener("resize", request);
     window.addEventListener("pointermove", move, { passive: true });
     still.addEventListener("change", request);
@@ -163,9 +125,7 @@ export function Motion() {
       cancelAnimationFrame(frame);
       cancelAnimationFrame(drifting);
       reveal.disconnect();
-      window.removeEventListener("scroll", scroll);
-      list?.removeEventListener("pointermove", hover);
-      list?.removeEventListener("pointerleave", leave);
+      window.removeEventListener("scroll", request);
       window.removeEventListener("resize", request);
       window.removeEventListener("pointermove", move);
       still.removeEventListener("change", request);
