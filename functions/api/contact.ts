@@ -1,5 +1,13 @@
 import { readContact } from "../../lib/contact.ts";
 
+/** Nazivi izbora iz forme, za mejl koji stiže Mihailu. */
+const SERVICE_NAMES: Record<string, string> = {
+  website: "sajt", shop: "online prodavnica", webapp: "web aplikacija", mobile: "mobilna aplikacija", redesign: "redizajn",
+};
+const BUDGET_NAMES: Record<string, string> = {
+  small: "250–600 €", medium: "600–1.200 €", large: "preko 1.200 €", unsure: "još ne zna",
+};
+
 interface Env {
   /** Tajna, unosi se u Cloudflare podešavanjima. Nikad u kod. */
   RESEND_API_KEY?: string;
@@ -70,7 +78,11 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
       to: [env.CONTACT_TO_EMAIL || "contact@mihailodev.com"],
       reply_to: data.email,
       subject: `Nova poruka sa sajta: ${data.name}`,
-      text: `Ime: ${data.name}\nEmail: ${data.email}\nBoja projekta: ${data.color || "nije izabrana"}\n\n${data.message}\n`,
+      text:
+        `Ime: ${data.name}\nEmail: ${data.email}\n` +
+        `Šta treba: ${data.services.map((s) => SERVICE_NAMES[s]).join(", ") || "nije izabrano"}\n` +
+        `Budžet: ${BUDGET_NAMES[data.budget] || "nije izabran"}\n` +
+        `Boja projekta: ${data.color || "nije izabrana"}\n\n${data.message}\n`,
     }),
   }).catch((error: unknown) => {
     console.error("Resend nije dostupan:", error);

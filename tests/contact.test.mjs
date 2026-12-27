@@ -42,6 +42,19 @@ test("ispravna poruka ide na mejl, sa adresom za odgovor", async () => {
   assert.match(mails[0].text, /Boja projekta: mint/);
 });
 
+test("izbor usluga i budžeta stiže u mejl, a nepoznate vrednosti se odbacuju", async () => {
+  const response = await post({ ...good, services: ["webapp", "shop", "hakovanje", "shop"], budget: "medium" });
+  assert.equal(response.status, 200);
+  assert.match(mails[0].text, /Šta treba: web aplikacija, online prodavnica\n/);
+  assert.match(mails[0].text, /Budžet: 600–1\.200 €/);
+});
+
+test("bez izbora usluga i budžeta poruka i dalje prolazi", async () => {
+  await post({ ...good, budget: "milion" });
+  assert.match(mails[0].text, /Šta treba: nije izabrano/);
+  assert.match(mails[0].text, /Budžet: nije izabran/);
+});
+
 test("ako Resend odbije mejl, posetilac dobija grešku", async () => {
   resendStatus = 422;
   assert.equal((await post(good)).status, 502);

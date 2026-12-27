@@ -4,7 +4,13 @@ export type ContactInput = {
   email: string;
   message: string;
   color: string;
+  services: string[];
+  budget: string;
 };
+
+/** Šta posetilac može da izabere. Server prima samo ove vrednosti. */
+export const SERVICES = ["website", "shop", "webapp", "mobile", "redesign"] as const;
+export const BUDGETS = ["small", "medium", "large", "unsure"] as const;
 
 export type ContactError = "name" | "email" | "message";
 
@@ -23,6 +29,10 @@ export function readContact(raw: Record<string, unknown>): {
     email: line(raw.email),
     message: text(raw.message),
     color: line(raw.color).slice(0, 40),
+    services: (Array.isArray(raw.services) ? raw.services : [raw.services])
+      .map(line)
+      .filter((value, i, all): value is (typeof SERVICES)[number] => (SERVICES as readonly string[]).includes(value) && all.indexOf(value) === i),
+    budget: (BUDGETS as readonly string[]).includes(line(raw.budget)) ? line(raw.budget) : "",
   };
   const errors: ContactError[] = [];
   if (data.name.length < 2 || data.name.length > 100) errors.push("name");
