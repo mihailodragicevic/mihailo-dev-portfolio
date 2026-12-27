@@ -82,11 +82,11 @@ export const projects: Project[] = [
       role: "owner",
     },
     desktop: {
-      name: "sala-desk", widths: [720, 1380], width: 1380, height: 868,
+      name: "sala-desk", widths: [720, 1380, 2760], width: 1380, height: 868,
       alt: "Home page of the Svečana sala Borović website",
     },
     phone: {
-      name: "sala-phone", widths: [300, 484], width: 484, height: 992,
+      name: "sala-phone", widths: [300, 484, 968], width: 484, height: 992,
       alt: "Svečana sala Borović website on a phone",
     },
   },
