@@ -18,7 +18,7 @@ export function Login({ v }: { v: PanelView }) {
         <input className="bs-f" type="text" aria-label="Email" value="frizer@primer.rs" readOnly style={field} />
         <input className="bs-f" type="text" aria-label="Lozinka" value="••••••••" readOnly autoComplete="off" style={field} />
         <button type="submit" className="bs-b" style={{ minHeight: 56, border: 0, borderRadius: 18, background: "#ECEADF", color: "#1C1C19", font: "700 17px var(--sans)" }}>Prijavi se</button>
-        <p style={{ margin: 0, color: "#A8A698", fontSize: 14 }}>Demo nalog je već upisan.</p>
+        <p style={{ margin: 0, color: "#A8A698", fontSize: 14 }}>Ovo je demo. Nalog je već upisan, a Google dugme te samo pušta u panel.</p>
       </form>
     </div>
   );
