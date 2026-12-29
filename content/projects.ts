@@ -6,7 +6,8 @@ type Shot = { name: string; widths: number[]; width: number; height: number; alt
  *
  * layout: "split"  = tekst levo, ekrani desno (kao Apartman)
  *         "wide"   = jedan veliki ekran, tekst ispod (kao Sala)
- *         "gril"   = poseban prikaz toka porudžbine
+ *         "gril"   = poseban prikaz toka porudžbine, pa sajt ispod njega
+ *         "app"    = aplikacija: dva telefona i veliki ekran, uz probu uživo
  * home:   da li projekat ide na početnu. Drži najviše tri do četiri.
  */
 export type Project = {
@@ -18,9 +19,10 @@ export type Project = {
   home: boolean;
   bg: string;
   fg: string;
-  layout: "split" | "wide" | "gril";
+  layout: "split" | "wide" | "gril" | "app";
   kind: string;
-  status: "live" | "building";
+  /** "concept" je projekat sa izmišljenim klijentom i uvek tako piše. */
+  status: "live" | "building" | "concept";
   url?: string;
   lead: string;
   note?: string;
@@ -99,15 +101,54 @@ export const projects: Project[] = [
     bg: "#BC1420",
     fg: "#FFF1DC",
     layout: "gril",
-    kind: "Website and app, in progress",
+    kind: "Website and ordering app, test version",
     status: "building",
     lead: "At rush hour the phone at the grill never stops ringing. So I am building a system where customers order on their own and the kitchen sees it at once.",
-    note: "The app runs as a test version, and the website is in progress",
+    note: "The app and the website are both online as a test version",
     // Test adrese. Kad se kupi domen, ovde se menja samo url.
+    url: "https://grill-aleksandar-sajt.mihailodragicevic99.workers.dev/",
     links: [
       { label: "Try the app", url: "https://grill-aleksandar.mihailodragicevic99.workers.dev/" },
       { label: "Staff panel", url: "https://grill-aleksandar.mihailodragicevic99.workers.dev/radnik" },
     ],
+    desktop: {
+      name: "gril-sajt", widths: [720, 1440, 2880], width: 1440, height: 900,
+      alt: "Home page of the Gril Aleksandar website, with an example order in front of a burger",
+    },
+    phone: {
+      name: "gril-sajt-telefon", widths: [300, 600], width: 600, height: 1298,
+      alt: "Gril Aleksandar website on a phone",
+    },
+  },
+  {
+    id: "barber",
+    name: "Barber shop",
+    year: 2026,
+    home: true,
+    bg: "#DDAA4A",
+    fg: "#1B1505",
+    layout: "app",
+    kind: "Booking app, a concept you can try",
+    status: "concept",
+    url: "/barber-shop",
+    lead: "A booking app for a men’s barber shop. Customers pick a service and a free time without a phone call, and the barber sees it in the calendar at once.",
+    note: "The salon is invented, but the app works from start to finish. Book a haircut, open the staff panel in another tab and find it there. The panel also keeps customer notes, earnings, prices and working hours.",
+    links: [
+      { label: "Book a haircut", url: "/barber-shop" },
+      { label: "Open the staff panel", url: "/barber-shop/panel" },
+    ],
+    desktop: {
+      name: "barber-panel", widths: [720, 1440, 2880], width: 1440, height: 900,
+      alt: "Staff panel: the day in the calendar, with the new booking for 15:45 selected",
+    },
+    phone: {
+      name: "barber-termin", widths: [300, 600], width: 600, height: 1298,
+      alt: "Customer app: picking a day and a free time",
+    },
+    second: {
+      name: "barber-potvrda", widths: [300, 600], width: 600, height: 1298,
+      alt: "Customer app: the booking is confirmed for tomorrow at 15:45",
+    },
   },
 ];
 
