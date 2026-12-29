@@ -1,0 +1,197 @@
+/* Barber shop, demo. Fontovi, boje i pokret su samo za ove strane. */
+@font-face{font-family:Figtree;src:url('/fonts/figtree.woff2') format('woff2');font-weight:400 700;font-display:swap}
+@font-face{font-family:Figtree;src:url('/fonts/figtree-sr.woff2') format('woff2');font-weight:400 700;font-display:swap;unicode-range:U+0106-0107,U+010C-010D,U+0110-0111,U+0160-0161,U+017D-017E}
+@font-face{font-family:'Hepta Slab';src:url('/fonts/hepta-slab.woff2') format('woff2');font-weight:500 800;font-display:swap}
+@font-face{font-family:'Hepta Slab';src:url('/fonts/hepta-slab-sr.woff2') format('woff2');font-weight:500 800;font-display:swap;unicode-range:U+0106-0107,U+010C-010D,U+0110-0111,U+0160-0161,U+017D-017E}
+:root{--sans:Figtree,'Segoe UI',sans-serif;--serif:'Hepta Slab',Rockwell,serif;--night:#141412;--coal:#1E1E1B;--stone:#282723;--bone:#ECEADF;--ink:#1C1C19;--cream:#EFEDE2;--soft:#C9C6B6;--dim:#A8A698;--gold:#DDAA4A;--metal:#8C8A7E}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;background:var(--night)}
+body{margin:0;background:var(--night);color:var(--cream);font:400 16px/1.45 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button,input,textarea{font:inherit}
+h1:focus{outline:0}
+
+/* traka iznad demoa */
+.bs-demo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 24px;min-height:44px;box-sizing:border-box;padding:0 20px;background:var(--gold);color:#1B1505;font-size:15px;font-weight:500}
+.bs-demo p{margin:0;padding:8px 0}
+.bs-demo b{font-weight:700}
+.bs-demo div{display:flex;flex-wrap:wrap;gap:0 22px}
+.bs-demo a,.bs-demo button{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:inherit;font-weight:700;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px;cursor:pointer}
+.bs-demo a:hover,.bs-demo button:hover{text-decoration-thickness:3px}
+.bs-demo :focus-visible{outline:3px solid #1B1505;outline-offset:-2px}
+
+.bs-demo-short{display:none}
+@media (max-width:760px){
+  .bs-demo{flex-wrap:nowrap;gap:12px;padding:0 16px;font-size:14px;white-space:nowrap}
+  .bs-demo div{flex-wrap:nowrap;gap:16px}
+  .bs-demo-more,.bs-demo-long{display:none}
+  .bs-demo-short{display:inline}
+}
+
+/* aplikacija za mušterije */
+.bs-app{position:relative;width:100%;height:100%;box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden;background:var(--night);color:var(--cream);font:400 16px/1.45 var(--sans)}
+.bs-loading{align-items:center;justify-content:center;display:flex}
+.bs-loading img{border-radius:24px;animation:bs-now 1.4s ease-in-out infinite}
+.bs-back{width:44px;height:44px;flex:none;display:flex;align-items:center;justify-content:center;padding:0;border:0;border-radius:14px;background:var(--stone);color:var(--cream)}
+.bs-error{margin:0;color:#F39A8B;font-weight:600;font-size:15px}
+.bs-tear{position:relative;height:24px;overflow:hidden}
+.bs-tear::before{content:"";position:absolute;inset:0 -12px;background:radial-gradient(circle at 12px 12px,var(--night) 12px,transparent 12.5px),radial-gradient(circle at calc(100% - 12px) 12px,var(--night) 12px,transparent 12.5px)}
+.bs-tear::after{content:"";position:absolute;left:22px;right:22px;top:11px;border-top:2px dashed #A9A698}
+
+/* berberski stub: --d je debljina pruge, --t koliko se pomeri za jedan krug */
+.bs-pole{--d:10px;--t:56.57px;--s:2.6s;flex:none;align-self:stretch;width:62px;display:flex;flex-direction:column;align-items:center}
+.bs-pole-ball{width:42px;height:42px;margin-bottom:-4px;flex:none;border-radius:50%;background:var(--bone);box-shadow:inset -6px -5px 14px rgba(20,20,18,.38)}
+.bs-pole-top{width:54px;height:16px;flex:none;border-radius:9px 9px 4px 4px;background:var(--metal)}
+.bs-pole-foot{width:54px;height:16px;flex:none;border-radius:4px 4px 12px 12px;background:var(--metal)}
+.bs-pole-tube{position:relative;width:42px;flex:1;overflow:hidden;background:var(--bone)}
+.bs-pole-tube::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,20,18,.62),rgba(20,20,18,0) 38%,rgba(20,20,18,0) 58%,rgba(20,20,18,.67))}
+.bs-pole-turn{position:absolute;inset:calc(-1*var(--t)) 0 0;background:repeating-linear-gradient(135deg,#ECEADF 0 var(--d),#B8352D var(--d) calc(2*var(--d)),#ECEADF calc(2*var(--d)) calc(3*var(--d)),#2B4A8B calc(3*var(--d)) calc(4*var(--d)));animation:bs-turn var(--s) linear infinite}
+.bs-hero-pole{margin-top:-44px}
+.bs-pole-tall{--s:.9s;flex:1;width:96px;align-self:auto}
+.bs-pole-tall .bs-pole-top{width:84px;height:22px;border-radius:12px 12px 5px 5px}
+.bs-pole-tall .bs-pole-tube{width:66px}
+.bs-pole-tall .bs-pole-foot{width:84px;height:24px;border-radius:5px 5px 18px 18px}
+.bs-pole-big{--d:26px;--t:147.08px;--s:5s;flex:0 0 150px;width:150px}
+.bs-pole-big .bs-pole-ball{width:104px;height:104px;box-shadow:inset -15px -12px 34px rgba(20,20,18,.38)}
+.bs-pole-big .bs-pole-top{width:134px;height:34px;border-radius:18px 18px 8px 8px}
+.bs-pole-big .bs-pole-tube{width:106px}
+.bs-pole-big .bs-pole-foot{width:134px;height:38px;border-radius:8px 8px 28px 28px}
+@keyframes bs-turn{to{transform:translateY(var(--t))}}
+
+@keyframes bs-pole-x{to{transform:translateX(56.57px)}}
+@keyframes bs-in{from{opacity:0;transform:translateY(14px)}}
+@keyframes bs-side{from{opacity:0;transform:translateX(20px)}}
+@keyframes bs-sheet{from{transform:translateY(100%)}}
+@keyframes bs-fade{from{opacity:0}}
+@keyframes bs-spin{to{transform:rotate(360deg)}}
+@keyframes bs-now{50%{opacity:.35}}
+@keyframes bs-grow{from{transform:scaleY(0)}}
+@keyframes bs-growx{from{transform:scaleX(0)}}
+@keyframes bs-drop{0%{opacity:0;transform:translateY(-130px) rotate(-20deg)}50%{opacity:1;transform:translateY(0) rotate(7deg)}72%{transform:translateY(-12px) rotate(-4deg)}100%{transform:none}}
+.bs-pole-x{animation:bs-pole-x 1.8s linear infinite}
+.bs-in{animation:bs-in .42s cubic-bezier(.2,.8,.2,1)}
+.bs-side{animation:bs-side .36s cubic-bezier(.2,.8,.2,1)}
+.bs-sheet{animation:bs-sheet .38s cubic-bezier(.2,.9,.2,1)}
+.bs-fade{animation:bs-fade .24s ease-out}
+.bs-spin{animation:bs-spin .8s linear infinite}
+.bs-now{animation:bs-now 1.8s ease-in-out infinite}
+.bs-grow{animation:bs-grow .6s cubic-bezier(.2,.8,.2,1);transform-origin:bottom}
+.bs-growx{animation:bs-growx .6s cubic-bezier(.2,.8,.2,1);transform-origin:left}
+.bs-drop{animation:bs-drop 1s cubic-bezier(.3,.7,.3,1)}
+
+.bs-b{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .16s ease,background-color .2s ease,border-color .2s ease,color .2s ease,opacity .2s ease,filter .2s ease}
+.bs-b:hover{filter:brightness(1.1)}
+.bs-b:active{transform:scale(.97)}
+.bs-b:disabled{cursor:not-allowed;filter:none;transform:none}
+.bs-b:focus-visible,.bs-f:focus-visible{outline:3px solid var(--bone);outline-offset:2px}
+.bs-f{transition:border-color .2s ease}
+.bs-f:focus{border-color:var(--gold)!important}
+.bs-f::placeholder{color:#8F8D80;opacity:1}
+.bs-scroll{scrollbar-width:none}
+.bs-app .bs-scroll>*{flex-shrink:0}
+.bs-scroll::-webkit-scrollbar{display:none}
+.bs-num{font-variant-numeric:tabular-nums}
+.bs-time{color-scheme:dark}
+
+/* aplikacija preko celog ekrana */
+.bs-full{height:100vh;height:100dvh;display:flex;flex-direction:column}
+.bs-full-in{flex:1;min-height:0;display:flex;justify-content:center}
+.bs-full .bs-app{max-width:480px}
+
+/* sajt salona */
+.bs-site{overflow:hidden;font-size:18px;line-height:1.5}
+.bs-wrap{max-width:1280px;margin:0 auto;box-sizing:border-box;padding-inline:20px}
+.bs-site :where(h1,h2,p,ul){margin:0;padding:0}
+/* naslovi strane ne smeju da promene naslove u aplikaciji u kartici */
+.bs-site :where(h1,h2,h3):not(.bs-app *){font-family:var(--serif);font-weight:800;letter-spacing:-.03em}
+.bs-site h2:not(.bs-app *){font-size:clamp(38px,4.2vw,52px);line-height:1.05}
+.bs-head{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding-block:20px}
+.bs-brand{flex:1 1 260px;display:flex;align-items:center;gap:14px}
+.bs-brand img{width:64px;height:64px;border-radius:16px}
+.bs-brand b{display:block;font:700 20px/1.25 var(--serif)}
+.bs-brand span span{color:var(--dim);font-size:16px}
+.bs-head nav{display:flex;flex-wrap:wrap;gap:4px 24px;font-size:17px;font-weight:600}
+.bs-head nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.bs-head nav a:hover{color:#EBC277}
+.bs-hero{display:flex;flex-wrap:wrap;align-items:stretch;justify-content:center;gap:40px 56px;padding-block:28px 96px}
+.bs-hero-text{flex:1 1 380px;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:24px}
+.bs-hero h1{font-size:clamp(52px,5.6vw,84px);line-height:1.02;letter-spacing:-.035em}
+.bs-hero-text p{max-width:30em;color:var(--soft);font-size:20px;text-wrap:pretty}
+.bs-hero-text .bs-when{color:var(--dim);font-size:17px}
+.bs-card{flex:0 1 390px;min-width:0;height:clamp(640px,calc(100svh - 190px),844px);border-radius:32px;overflow:hidden;box-shadow:0 0 0 1px #3A3933,0 30px 80px rgba(0,0,0,.55)}
+.bs-cta{display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;min-height:58px;padding:0 28px;border-radius:18px;background:var(--gold);color:#1B1505;font-weight:700;text-decoration:none}
+.bs-cta-ink{background:var(--ink);color:var(--bone)}
+.bs-phone-only{display:none}
+.bs-prices{background:var(--bone);color:var(--ink)}
+.bs-prices>div{display:flex;flex-wrap:wrap;gap:32px 80px;padding-block:88px}
+.bs-prices-text{flex:1 1 280px;display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+.bs-prices-text p{max-width:22em;color:#55534A;text-wrap:pretty}
+.bs-prices ul{flex:999 1 560px;min-width:0;list-style:none;font:700 clamp(20px,2.1vw,30px)/1.3 var(--serif);letter-spacing:-.015em}
+.bs-prices li{display:flex;justify-content:space-between;gap:20px;padding:16px 0;border-bottom:2px solid #C4C1B2}
+.bs-prices li:last-child{border-bottom:0}
+.bs-prices li span:last-child{white-space:nowrap}
+.bs-cuts{display:flex;flex-direction:column;gap:32px;padding-block:88px}
+.bs-cuts ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:16px}
+.bs-cuts li{border-radius:28px;overflow:hidden;background:var(--stone)}
+.bs-cuts svg{display:block;width:100%;height:auto}
+.bs-cuts h3{margin:0;padding:18px 22px 20px;font-size:20px;line-height:1.3;letter-spacing:-.015em;background:var(--coal)}
+.bs-where{padding-bottom:72px}
+.bs-where>div{display:flex;flex-wrap:wrap;gap:40px 80px;padding:48px clamp(24px,4vw,56px);border-radius:36px;background:var(--coal);font-size:20px}
+.bs-where h2{font-size:36px;line-height:1.1;letter-spacing:-.02em;margin-bottom:8px}
+.bs-where section{flex:1 1 320px;display:flex;flex-direction:column;gap:10px}
+.bs-where dl{margin:0}
+.bs-where dl div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #3A3933}
+.bs-where dl div:last-child{border-bottom:0}
+.bs-where dd{margin:0;font-weight:700}
+.bs-where .bs-shut,.bs-where .bs-shut dd{color:var(--dim);font-weight:400}
+@media (max-width:760px){
+  /* na telefonu se zakazuje preko celog ekrana, a ne u kartici koja se skroluje unutar strane */
+  .bs-card,.bs-desk-only{display:none}
+  .bs-phone-only{display:inline-flex}
+  .bs-hero{flex-wrap:nowrap;gap:20px;padding-block:20px 64px}
+  .bs-hero .bs-hero-text{flex:1 1 0}
+  .bs-hero-text p{font-size:18px}
+  .bs-hero .bs-pole-big{--d:14px;--t:79.2px;flex-basis:74px;width:74px}
+  .bs-pole-big .bs-pole-ball{width:54px;height:54px;box-shadow:inset -8px -6px 18px rgba(20,20,18,.38)}
+  .bs-pole-big .bs-pole-top{width:70px;height:20px;border-radius:11px 11px 5px 5px}
+  .bs-pole-big .bs-pole-tube{width:54px}
+  .bs-pole-big .bs-pole-foot{width:70px;height:22px;border-radius:5px 5px 16px 16px}
+  .bs-prices>div,.bs-cuts{padding-block:64px}
+  .bs-cuts ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .bs-cuts h3{padding:14px 16px 16px;font-size:17px}
+  .bs-cuts li{border-radius:22px}
+  .bs-where>div{border-radius:28px;padding:32px 22px;font-size:18px}
+}
+
+/* panel: isti ekran na računaru i telefonu */
+.bs-panel{position:relative;flex:1;min-height:0;box-sizing:border-box;overflow:hidden;background:var(--night);color:var(--cream);font:400 16px/1.45 var(--sans);container-type:inline-size;container-name:panel}
+.bs-only-phone{display:none!important}
+@container panel (max-width:760px){
+  .bs-only-phone{display:flex!important}
+  .bs-only-desk{display:none!important}
+  .bs-shell{flex-direction:column!important}
+  .bs-main{padding:20px 16px 112px!important}
+  .bs-side-menu{display:none!important}
+  .bs-stack{flex-direction:column!important}
+  .bs-stack>*{width:100%!important;flex:0 0 auto!important;max-width:none!important}
+  .bs-title{font-size:26px!important;line-height:1.15!important}
+  .bs-first{order:-1!important}
+  .bs-wide{flex:1 1 100%!important}
+  .bs-half{flex:1 1 40%!important}
+  .bs-svc{gap:14px 10px!important}
+  .bs-svc-n{flex:1 1 200px!important}
+  .bs-svc-t{order:1}
+  .bs-svc-d{order:2}
+  .bs-svc-p{order:3}
+  .bs-svc-p input{width:72px!important;padding:0 10px!important}
+  .bs-modal-wrap{align-items:flex-end!important;padding:0!important}
+  .bs-modal{border-radius:28px 28px 0 0!important;max-width:none!important;max-height:92%!important}
+}
+.bs-t{border-collapse:separate;border-spacing:0;overflow:clip}
+.bs-t th,.bs-t td{border-bottom:1px solid #2E2D28}
+.bs-t tbody tr:last-child th,.bs-t tbody tr:last-child td{border-bottom:0}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .bs-pole-turn,.bs-pole-x,.bs-in,.bs-side,.bs-sheet,.bs-fade,.bs-spin,.bs-now,.bs-grow,.bs-growx,.bs-drop,.bs-loading img{animation:none}
+  .bs-b,.bs-f{transition:none}
+}
