@@ -148,7 +148,7 @@ export function useClient(salon: Salon, start: Screen) {
   const flow = flows[s.screen];
 
   const social = (via: "Google" | "Facebook") => () => {
-    set({ busy: `Povezujemo ${via} nalog` });
+    set({ busy: "Otvaramo demo nalog" });
     timers.current.busy = setTimeout(
       () => set({ busy: "", pending: { name: GUEST.name, email: GUEST.email, via }, fullName: GUEST.name, phone: GUEST.phone, screen: "telefon", error: "" }),
       900,

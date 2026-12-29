@@ -22,7 +22,7 @@ export function Login({ v }: { v: ClientView }) {
         <button type="button" className="bs-b" onClick={v.loginFacebook} style={{ display: "flex", alignItems: "center", gap: 14, minHeight: 58, padding: "0 18px", border: 0, borderRadius: 18, background: "#2B4A8B", color: "#FFFFFF", font: "700 16px var(--sans)" }}><span aria-hidden="true" style={{ width: 28, textAlign: "center", fontSize: 20 }}>f</span>Nastavi preko Facebooka</button>
         <button type="button" className="bs-b" onClick={v.loginEmail} style={{ display: "flex", alignItems: "center", gap: 14, minHeight: 58, padding: "0 18px", border: "1.5px solid #45433B", borderRadius: 18, background: "transparent", color: "#EFEDE2", font: "700 16px var(--sans)" }}><svg aria-hidden="true" width="28" height="22" viewBox="0 0 28 22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round"><rect x="4" y="3" width="20" height="16" rx="3" /><path d="m5 5 9 7 9-7" /></svg>Nastavi sa email adresom</button>
       </div>
-      <p style={{ margin: 0, color: "#A8A698", fontSize: 14, textWrap: "pretty" }}>Ne vidimo tvoju lozinku i ne objavljujemo ništa u tvoje ime. Koristimo samo ime, email i broj telefona.</p>
+      <p style={{ margin: 0, color: "#A8A698", fontSize: 14, textWrap: "pretty" }}>Ovo je demo. Google i Facebook dugme ne otvaraju tvoj nalog, nego ulaziš kao Marko Petrović, izmišljena mušterija.</p>
     </div>
   );
 }
