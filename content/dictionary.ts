@@ -30,9 +30,14 @@ export const t = {
       { title: "The customer orders", text: "A meal, sides of their choice and one tap, no phone call." },
       { title: "The staff accept", text: "Big buttons, because the kitchen works fast." },
       { title: "The customer follows", text: "They see at once that the order arrived and when it will be ready." },
-      { title: "The customer collects points", text: "Every order picked up is a point, and 20 points get a free item." },
+      { title: "The customer collects points", text: "Every order picked up is a point, and 30 points get a free item." },
     ],
     sample: "Real screens from the test version of the app. The app itself is in Serbian.",
+    site: {
+      title: "The website",
+      text: "It shows the menu and prices, explains how ordering works and brings people to the app, which they add to their phone in a few taps.",
+      open: "Open the website",
+    },
   },
   services: {
     title: "What I do for you",

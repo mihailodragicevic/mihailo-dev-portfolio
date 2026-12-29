@@ -11,7 +11,7 @@ const STEP_MS = 1500;
 /** Koji telefon je u prvom planu na kom koraku. */
 const ACTIVE = ["kp", "rd", "kp", "pn"] as const;
 /** Koji ekran telefon kupca, odnosno radnika, pokazuje na kom koraku. */
-const CUSTOMER = ["meni", "status", "status", "status"];
+const CUSTOMER = ["meni-30", "status", "status", "status"];
 const STAFF = ["nova", "nova", "priprema", "priprema"];
 
 function Screen({ name, alt, on }: { name: string; alt: string; on: boolean }) {
@@ -37,19 +37,19 @@ export function GrilFlow({ t }: { t: Dictionary["gril"] }) {
   }, [auto, step]);
 
   const dev = (id: (typeof ACTIVE)[number]) => `dev d-phone d-shot d-${id}${ACTIVE[step] === id ? " act" : ""}`;
-  const alt: Record<string, string> = { meni: t.screens.menu, status: t.screens.status, nova: t.screens.fresh, priprema: t.screens.prep };
+  const alt: Record<string, string> = { "meni-30": t.screens.menu, status: t.screens.status, nova: t.screens.fresh, priprema: t.screens.prep };
 
   return (
     <>
       <div ref={ref} className="stage" data-step={step}>
         <div className={dev("kp")}>
-          {["meni", "status"].map((n) => <Screen key={n} name={n} alt={alt[n]} on={CUSTOMER[step] === n} />)}
+          {["meni-30", "status"].map((n) => <Screen key={n} name={n} alt={alt[n]} on={CUSTOMER[step] === n} />)}
         </div>
         <div className={dev("rd")}>
           {["nova", "priprema"].map((n) => <Screen key={n} name={n} alt={alt[n]} on={STAFF[step] === n} />)}
         </div>
         <div className={dev("pn")}>
-          <Screen name="poeni" alt={t.screens.points} on />
+          <Screen name="poeni-30" alt={t.screens.points} on />
         </div>
       </div>
 
