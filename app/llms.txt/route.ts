@@ -13,7 +13,7 @@ export function GET() {
     `## Services`,
     ...t.services.items.map((item) => `- ${item.name}: ${item.text}`),
     `## Projects`,
-    ...projects.map((p) => `- ${p.url ? `[${p.name}](${p.url})` : p.name} (${p.year}, ${p.kind}): ${p.lead}`),
+    ...projects.map((p) => `- ${p.url ? `[${p.name}](${new URL(p.url, site.url)})` : p.name} (${p.year}, ${p.kind}): ${p.lead}`),
     `## Contact`,
     `- Email: ${site.email}`,
     `- WhatsApp / phone: ${site.phone}`,
